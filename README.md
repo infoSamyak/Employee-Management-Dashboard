@@ -1,69 +1,117 @@
 # Employee Management Dashboard
 
-## Setup
+A React dashboard for viewing and managing employee records. It retrieves users from DummyJSON, provides search and table controls, refreshes the list every 60 seconds while the listing page is open, and includes a form for adding an employee.
 
-```bash
-npm install
-npm start
-```
+## Requirements
 
-App runs at http://localhost:3000
+- Node.js and npm
+- Git
+- A Git hosting account, such as GitHub
+
+## Setup and Run Locally
+
+1. Clone the public repository, replacing the URL with your repository URL:
+
+   ```bash
+   git clone https://github.com/<your-username>/<your-repository>.git
+   cd <your-repository>
+   ```
+
+   If you already have the project folder, open a terminal in that folder instead.
+
+2. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+3. Start the development server:
+
+   ```bash
+   npm start
+   ```
+
+   The app runs at [http://localhost:3000](http://localhost:3000).
+
+4. To create a production build:
+
+   ```bash
+   npm run build
+   ```
 
 ## Routes
 
-- `/employees` – Employee listing with search, filter, sort, pagination, and auto-refresh every 60s
-- `/employees/add` – Add a new employee
+- `/employees` — Employee listing with global search, column filters, sorting, pagination, and the last refreshed time.
+- `/employees/add` — Form for adding an employee.
+- `/` — Redirects to `/employees`.
+
+## API
+
+- `GET https://dummyjson.com/users?limit=100` — Retrieves employee records.
+- `POST https://dummyjson.com/users/add` — Simulates creating an employee.
+
+DummyJSON does not permanently save submitted employees. The app adds a successful response to the local Redux state so the new employee appears in the current session.
 
 ## Project Structure
 
-```
+```text
 src/
-├── app/
-│   └── store.js                   # Redux store
+├── app/store.js                    # Redux store configuration
 ├── features/employees/
-│   ├── employeeSlice.js            # Reducers + state shape
-│   └── employeeThunks.js          # Async thunks (GET, POST)
+│   ├── employeeSlice.js            # Employee state and reducers
+│   └── employeeThunks.js           # Async GET and POST actions
 ├── components/
-│   ├── DataTable/DataTable.jsx    # Table with sort, column filter, pagination
-│   ├── SearchBar/SearchBar.jsx    # Global search input
-│   └── Loader/Loader.jsx         # Loading spinner
+│   ├── DataTable/DataTable.jsx     # Employee table controls
+│   ├── Loader/Loader.jsx           # Loading indicator
+│   └── SearchBar/SearchBar.jsx     # Global search input
 ├── pages/
-│   ├── EmployeeList.jsx           # Listing page with polling
-│   └── AddEmployee.jsx            # Add employee form
-├── services/
-│   └── employeeService.js        # Axios API calls
-├── App.jsx                        # Router + nav
-└── index.js                       # Redux Provider + render
+│   ├── EmployeeList.jsx            # Listing page and polling
+│   └── AddEmployee.jsx             # Add employee form
+├── services/employeeService.js     # HTTP requests
+├── App.jsx                         # Routes
+└── index.js                        # React entry point and Redux Provider
 ```
 
 ## Redux Store Structure
 
+The `employees` slice stores the employee list, GET request status, last successful refresh timestamp, and POST request status:
+
 ```js
 {
   employees: {
-    list: [],           // employee records from API
-    loading: false,     // GET request in progress
-    error: null,        // GET error message
-    lastRefreshed: null,// ISO timestamp of last successful fetch
-    addLoading: false,  // POST request in progress
-    addError: null,     // POST error message
-    addSuccess: false,  // POST success flag
+    list: [],
+    loading: false,
+    error: null,
+    lastRefreshed: null,
+    addLoading: false,
+    addError: null,
+    addSuccess: false
   }
 }
 ```
 
+`getEmployees` and `createEmployee` are Redux Toolkit async thunks. Search, filtering, sorting, and pagination are managed in the listing UI.
+
 ## Polling
 
-Polling is implemented in `EmployeeList.jsx` using `useEffect` with `setInterval`. On mount, the component dispatches `getEmployees()` immediately and starts a 60-second interval. The interval is cleared in the cleanup function when the component unmounts, so polling stops when navigating away. Duplicate calls are avoided because only one interval is ever created per mount.
+When `/employees` loads, it dispatches an initial GET request and starts a 60-second interval. The interval is cleared when the listing page unmounts, so polling stops when navigating away. Redux stores the timestamp of each successful refresh.
 
-## API
+## Submission Deliverables
 
-- GET `https://dummyjson.com/users?limit=100`
-- POST `https://dummyjson.com/users/add`
+Include the following in the submission:
 
-## Screenshots
+- Complete React application source code, without `node_modules`.
+- This README with setup and execution instructions.
+- Screenshots of the Employee Listing and Add Employee pages.
 
-![Employee List](screenshots/employee-list.png)
-![Add Employee](screenshots/add-employee.png)
-# Employee-Management-Dashboard
-# Employee-Management-Dashboard
+Push the code to a **public Git repository** and share the repository link with the reviewer. Do not commit `node_modules`.
+
+Suggested screenshot paths:
+
+```text
+screenshots/
+├── employee-list.png
+└── add-employee.png
+```
+
+To capture the screenshots, run the app with `npm start`, open each route in a browser, and save a clear screenshot of each page. Add the screenshot files to the repository.
