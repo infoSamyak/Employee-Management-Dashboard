@@ -39,6 +39,16 @@ A React dashboard for viewing and managing employee records. It retrieves users 
    npm run build
    ```
 
+## Screenshots
+
+### Employee Listing
+
+![Employee Listing](./screenshots/employee-list.png)
+
+### Add Employee
+
+![Add Employee](./screenshots/add-employee.png)
+
 ## Routes
 
 - `/employees` — Employee listing with global search, column filters, sorting, pagination, and the last refreshed time.
@@ -95,23 +105,3 @@ The `employees` slice stores the employee list, GET request status, last success
 ## Polling
 
 When `/employees` loads, it dispatches an initial GET request and starts a 60-second interval. The interval is cleared when the listing page unmounts, so polling stops when navigating away. Redux stores the timestamp of each successful refresh.
-
-## Submission Deliverables
-
-Include the following in the submission:
-
-- Complete React application source code, without `node_modules`.
-- This README with setup and execution instructions.
-- Screenshots of the Employee Listing and Add Employee pages.
-
-Push the code to a **public Git repository** and share the repository link with the reviewer. Do not commit `node_modules`.
-
-Suggested screenshot paths:
-
-```text
-screenshots/
-├── employee-list.png
-└── add-employee.png
-```
-
-To capture the screenshots, run the app with `npm start`, open each route in a browser, and save a clear screenshot of each page. Add the screenshot files to the repository.
