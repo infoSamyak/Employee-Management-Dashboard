@@ -1,70 +1,68 @@
-# Getting Started with Create React App
+# Employee Management Dashboard
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Setup
 
-## Available Scripts
+```bash
+npm install
+npm start
+```
 
-In the project directory, you can run:
+App runs at http://localhost:3000
 
-### `npm start`
+## Routes
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- `/employees` – Employee listing with search, filter, sort, pagination, and auto-refresh every 60s
+- `/employees/add` – Add a new employee
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Project Structure
 
-### `npm test`
+```
+src/
+├── app/
+│   └── store.js                   # Redux store
+├── features/employees/
+│   ├── employeeSlice.js            # Reducers + state shape
+│   └── employeeThunks.js          # Async thunks (GET, POST)
+├── components/
+│   ├── DataTable/DataTable.jsx    # Table with sort, column filter, pagination
+│   ├── SearchBar/SearchBar.jsx    # Global search input
+│   └── Loader/Loader.jsx         # Loading spinner
+├── pages/
+│   ├── EmployeeList.jsx           # Listing page with polling
+│   └── AddEmployee.jsx            # Add employee form
+├── services/
+│   └── employeeService.js        # Axios API calls
+├── App.jsx                        # Router + nav
+└── index.js                       # Redux Provider + render
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Redux Store Structure
 
-### `npm run build`
+```js
+{
+  employees: {
+    list: [],           // employee records from API
+    loading: false,     // GET request in progress
+    error: null,        // GET error message
+    lastRefreshed: null,// ISO timestamp of last successful fetch
+    addLoading: false,  // POST request in progress
+    addError: null,     // POST error message
+    addSuccess: false,  // POST success flag
+  }
+}
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Polling
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Polling is implemented in `EmployeeList.jsx` using `useEffect` with `setInterval`. On mount, the component dispatches `getEmployees()` immediately and starts a 60-second interval. The interval is cleared in the cleanup function when the component unmounts, so polling stops when navigating away. Duplicate calls are avoided because only one interval is ever created per mount.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## API
 
-### `npm run eject`
+- GET `https://dummyjson.com/users?limit=100`
+- POST `https://dummyjson.com/users/add`
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Screenshots
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+![Employee List](screenshots/employee-list.png)
+![Add Employee](screenshots/add-employee.png)
+# Employee-Management-Dashboard
