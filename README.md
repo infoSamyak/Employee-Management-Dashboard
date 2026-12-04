@@ -66,3 +66,4 @@ Polling is implemented in `EmployeeList.jsx` using `useEffect` with `setInterval
 ![Employee List](screenshots/employee-list.png)
 ![Add Employee](screenshots/add-employee.png)
 # Employee-Management-Dashboard
+# Employee-Management-Dashboard
